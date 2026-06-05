@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DigiTrust — Estudo de Mercado e Plano de Entrada | Digisystem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{
+    --navy:#1B1F5E; --purple:#4C3BC4; --violet:#6C5CE7; --lpurple:#EEF0FF;
+    --accent:#F0336B; --green:#00B894; --amber:#F6A609;
+    --ink:#1A1B30; --muted:#6A6F8A; --border:#E4E6F2; --bg:#F6F7FC; --white:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  section{padding:56px 0}
+  h2{font-size:30px;font-weight:800;letter-spacing:-.5px;color:var(--navy)}
+  h3{font-size:19px;font-weight:700;color:var(--navy)}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--purple);margin-bottom:10px}
+  .lead{font-size:17px;color:var(--muted);max-width:760px;margin-top:10px}
+  p{margin-top:12px}
+  .muted{color:var(--muted)}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,#15184A 0%,#2A2390 55%,#4C3BC4 100%);color:#fff;padding:64px 0 72px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(108,92,231,.55),transparent 70%)}
+  .hero .wrap{position:relative;z-index:2}
+  .hero .badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:12px;font-weight:700;letter-spacing:1px;padding:7px 14px;border-radius:999px;text-transform:uppercase}
+  .hero h1{font-size:54px;font-weight:900;letter-spacing:-1.5px;margin-top:18px;line-height:1.02}
+  .hero h1 span{color:#9C8CFF}
+  .hero .sub{font-size:20px;color:#D7D9F5;max-width:740px;margin-top:16px;font-weight:500}
+  .hero .meta{margin-top:26px;display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:#B9BCEC}
+  .hero .meta b{color:#fff}
+
+  /* BIG NUMBERS */
+  .bn{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:-44px;position:relative;z-index:5}
+  .bn .card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:22px 20px;box-shadow:0 12px 30px rgba(27,31,94,.08)}
+  .bn .num{font-size:40px;font-weight:900;letter-spacing:-1.5px;color:var(--purple);line-height:1}
+  .bn .num.accent{color:var(--accent)} .bn .num.green{color:var(--green)} .bn .num.navy{color:var(--navy)}
+  .bn .lbl{font-size:13px;color:var(--muted);margin-top:8px;font-weight:500}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:24px}
+  .soft{background:var(--lpurple);border:1px solid #E1E3F8}
+
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.3px}
+  .pill.green{background:#E2F8F1;color:#0A8F71} .pill.red{background:#FDE6EE;color:#C81E55}
+  .pill.amber{background:#FEF1D9;color:#9A6A04} .pill.navy{background:var(--lpurple);color:var(--purple)}
+
+  .chartbox{background:#fff;border:1px solid var(--border);border-radius:16px;padding:24px}
+  .chartbox h3{margin-bottom:4px}
+  .chartbox .cap{font-size:13px;color:var(--muted);margin-bottom:14px}
+  .chwrap{position:relative;height:340px}
+  .chwrap.tall{height:420px}
+
+  /* country table cards */
+  .ctable{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  .ctable th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--border)}
+  .ctable td{padding:12px;border-bottom:1px solid var(--border);vertical-align:top}
+  .ctable tr:last-child td{border-bottom:none}
+  .ctable td b{color:var(--navy)}
+  .flag{font-weight:800;color:var(--navy)}
+
+  /* waves */
+  .wave{border-left:4px solid var(--purple);background:#fff;border:1px solid var(--border);border-left:4px solid var(--purple);border-radius:14px;padding:22px 24px}
+  .wave.w1{border-left-color:var(--accent)} .wave.w2{border-left-color:var(--violet)} .wave.w3{border-left-color:var(--green)}
+  .wave .tag{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+  .wave.w1 .tag{color:var(--accent)} .wave.w2 .tag{color:var(--violet)} .wave.w3 .tag{color:var(--green)}
+  .wave h3{margin:6px 0 8px}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+  .step{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px;position:relative}
+  .step .n{width:34px;height:34px;border-radius:10px;background:var(--purple);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+  .step.s2 .n{background:var(--violet)} .step.s3 .n{background:var(--green)}
+
+  .callout{background:linear-gradient(135deg,#221E73,#4C3BC4);color:#fff;border-radius:18px;padding:30px 32px}
+  .callout h3{color:#fff;font-size:22px}
+  .callout p{color:#Dcdef7}
+  .callout .big{font-size:15px;color:#fff;font-weight:600}
+
+  .buyer{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .buyer .b{background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px}
+  .buyer .b .ic{font-size:13px;font-weight:800;color:var(--purple);letter-spacing:.5px;text-transform:uppercase}
+
+  ul.clean{margin-top:12px;padding-left:0;list-style:none}
+  ul.clean li{position:relative;padding-left:24px;margin-top:9px;color:var(--ink);font-size:15px}
+  ul.clean li::before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;border-radius:2px;background:var(--purple);transform:rotate(45deg)}
+  ul.clean li b{color:var(--navy)}
+
+  .note{font-size:12px;color:var(--muted);margin-top:10px;font-style:italic}
+  footer{background:var(--navy);color:#C7C9EC;padding:40px 0;font-size:13px}
+  footer a{color:#9C8CFF;text-decoration:none}
+  footer h4{color:#fff;font-size:14px;margin-bottom:10px;letter-spacing:.5px}
+  .src{font-size:12px;line-height:1.7;color:#A8ABDc}
+
+  .sectionhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .divider{height:1px;background:var(--border);margin:0}
+
+  @media(max-width:900px){
+    .bn{grid-template-columns:repeat(2,1fr)}
+    .grid2,.grid3,.steps,.buyer{grid-template-columns:1fr}
+    .hero h1{font-size:38px}
+  }
+  @media print{
+    body{background:#fff}
+    .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    section{padding:30px 0}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">Pré-Vendas Corporativo · Documento Interno · Jun 2026</span>
+    <h1>DigiTrust<br><span>Plataforma de Garantia de Depósitos</span></h1>
+    <p class="sub">Onde está o mercado, quem precisa, por onde a Digisystem deve começar — e como chegamos no comprador de um nicho que quase ninguém atende.</p>
+    <div class="meta">
+      <span>Base de prova: <b>FGC · FGCOOP · FGD Angola</b></span>
+      <span>Público: <b>Diretoria & Marketing</b></span>
+      <span>Tese: <b>produto + consultoria</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- BIG NUMBERS -->
+<div class="wrap">
+  <div class="bn">
+    <div class="card"><div class="num navy">115</div><div class="lbl">jurisdições com seguro-depósito no mundo (IADI, dez/2025)</div></div>
+    <div class="card"><div class="num">~35%</div><div class="lbl">não pagam dentro do padrão IADI de 7 dias úteis</div></div>
+    <div class="card"><div class="num accent">6 m → 2 sem</div><div class="lbl">redução no prazo de pagamento que a Digi já entregou no FGC</div></div>
+    <div class="card"><div class="num green">3</div><div class="lbl">fundos já implantados (Brasil, cooperativas e Angola)</div></div>
+  </div>
+</div>
+
+<!-- TESE -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">A oportunidade</div>
+    <h2>Um mercado fechado, regulado e em pressa para se modernizar</h2>
+    <p class="lead">Quando um banco quebra, alguém precisa devolver o dinheiro dos depositantes — rápido, com segurança e rastreabilidade. Esse "alguém" é o fundo garantidor de depósitos. Existem mais de 100 no mundo, e a maioria ainda opera no manual.</p>
+
+    <div class="grid2" style="margin-top:28px">
+      <div class="card">
+        <h3>O que está empurrando esse mercado</h3>
+        <ul class="clean">
+          <li>O <b>IADI</b> (associação global do setor) definiu no Core Principle 15 que o fundo precisa <b>pagar a maioria dos depositantes em até 7 dias úteis</b>. Virou o padrão que todo regulador quer alcançar.</li>
+          <li>Hoje só <b>~65% das jurisdições</b> cumprem esse prazo. O resto está atrasado — operando com planilha, processo manual e sistema legado.</li>
+          <li>O IADI colocou <b>modernização e digitalização como prioridade declarada de 2025</b>, e FMI/Banco Mundial financiam essas reformas via FSAP.</li>
+          <li>É um nicho de <b>baixa concorrência</b>: pouquíssimos fornecedores no mundo entendem regime especial, cálculo de garantia e motor de pagamento.</li>
+        </ul>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;justify-content:center;background:var(--lpurple);border-color:#E1E3F8">
+        <div class="eyebrow" style="margin-bottom:4px">Padrão internacional vs. realidade</div>
+        <div style="font-size:54px;font-weight:900;color:var(--purple);letter-spacing:-2px;line-height:1">7 dias</div>
+        <p class="muted" style="margin-top:6px">é o que o IADI espera. A maioria dos fundos da África leva de <b style="color:var(--accent)">30 dias a 6 meses</b>.</p>
+        <hr class="divider" style="margin:18px 0" />
+        <div style="font-size:15px;color:var(--navy);font-weight:700">A Digisystem é a única com um case que levou um fundo de 6 meses para o padrão internacional — no FGC.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHART: PAYOUT GAP -->
+<section style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="wrap">
+    <div class="eyebrow">O gráfico que resume a oferta</div>
+    <h2>Prazo de pagamento vs. o padrão IADI de 7 dias</h2>
+    <p class="lead">Quanto mais alta a barra, mais longe do padrão — e maior a dor. A barra do FGC mostra onde a Digisystem já colocou um cliente. A da Colômbia mostra um mercado que já chegou lá (e por isso tem menos urgência).</p>
+    <div class="chartbox" style="margin-top:24px">
+      <div class="chwrap tall"><canvas id="payoutChart"></canvas></div>
+      <p class="note">Escala logarítmica para comparar prazos muito diferentes. Fontes: estatutos e portais dos respectivos fundos (FGD Angola, KDIC, GDPC, Fogafín) e dados do case FGC/Digisystem. Linha tracejada = padrão IADI (7 dias úteis).</p>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUE A DIGI -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Por que a Digisystem ganha aqui</div>
+    <h2>Não é promessa. É um motor pronto com prova real.</h2>
+    <p class="lead">O que vocês construíram no Brasil não é só referência — é o ativo. O DigiTrust não é "construir do zero a cada país": é um núcleo reutilizável + uma camada de configuração local por regulação.</p>
+
+    <div class="grid3" style="margin-top:28px">
+      <div class="card">
+        <span class="pill navy">O motor (núcleo)</span>
+        <h3 style="margin-top:12px">Já existe e roda</h3>
+        <p class="muted">Cadastro de regime especial, recepção de dados do liquidante, cálculo de garantia, motor de pagamento, integração com banco pagador, Censo, conciliação, SCV (dados do depositante), contábil e auditoria — construídos no SPG do FGC.</p>
+      </div>
+      <div class="card">
+        <span class="pill green">A prova (case)</span>
+        <h3 style="margin-top:12px">Número que abre porta</h3>
+        <p class="muted">No FGC, o pagamento de garantia caiu de <b style="color:var(--navy)">6 meses para 2 semanas</b>. R$ 2,4 bi cobertos, 40.416 depositantes indenizados em 2024, 250+ instituições integradas ao Censo.</p>
+      </div>
+      <div class="card">
+        <span class="pill amber">O diferencial</span>
+        <h3 style="margin-top:12px">Produto + consultoria</h3>
+        <p class="muted">Chegamos com a plataforma pronta <b>e</b> com gente que entende o negócio do regulador. Some o idioma (África Lusófona) e Angola como cliente vivo: nenhum concorrente local junta isso.</p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:26px">
+      <h3>O modelo de entrada já foi testado — em Angola</h3>
+      <p>Em Angola (FGD), a Digi entrou por um <b style="color:#fff">Assessment de R$ 64 mil</b>, 1 semana presencial. Esse diagnóstico virou a proposta da Plataforma Integrada de Backoffice, com 2 squads e roadmap 2026–2027. <span class="big">Ou seja: "Assessment → Plataforma → Sustentação" não é teoria. É o caminho que já rodou.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- MATRIZ -->
+<section style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="wrap">
+    <div class="eyebrow">Onde começar</div>
+    <h2>Matriz: facilidade de entrada × tamanho da oportunidade</h2>
+    <p class="lead">Cruzando o quão fácil é entrar (idioma, relacionamento, porta aberta) com o tamanho do gap a resolver. O canto superior direito é o "sweet spot" — e ele está na África Lusófona. O tamanho da bolha indica o porte da economia.</p>
+    <div class="chartbox" style="margin-top:24px">
+      <div class="chwrap tall"><canvas id="matrixChart"></canvas></div>
+      <p class="note">Leitura qualitativa construída a partir da pesquisa (status do fundo, maturidade, idioma, presença Digisystem e prazo de pagamento). Serve para priorização estratégica, não como índice exato.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAPA POR REGIÃO -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">O que sabemos</div>
+    <h2>Mapa do mercado, país a país</h2>
+
+    <h3 style="margin-top:28px">🌍 África Lusófona — a melhor porta de entrada</h3>
+    <div class="card" style="margin-top:14px;padding:8px 0">
+      <table class="ctable">
+        <thead><tr><th>País</th><th>Status do fundo</th><th>Prazo de pagamento</th><th>Tipo de jogada</th><th>Chance</th></tr></thead>
+        <tbody>
+          <tr><td class="flag">Angola</td><td>FGD criado em 2018 (Decreto 195/18). <b>Já é cliente.</b></td><td>3 meses (estatuto)</td><td>Expansão + referência regional</td><td><span class="pill green">Âncora</span></td></tr>
+          <tr><td class="flag">Cabo Verde</td><td>FGD existe desde 2017 (Lei 07/IX/2017). Forte governança institucional.</td><td>A confirmar</td><td>Modernização — "case rápido"</td><td><span class="pill green">Alta</span></td></tr>
+          <tr><td class="flag">Moçambique</td><td>Tem FGD, com regulamento em revisão (2023). Sistema provavelmente manual.</td><td>A confirmar</td><td>Modernização — país relevante</td><td><span class="pill green">Alta</span></td></tr>
+          <tr><td class="flag">São Tomé e Príncipe</td><td>Sem fundo formalizado — Banco Central é a autoridade.</td><td>—</td><td>Greenfield (do zero)</td><td><span class="pill amber">Média</span></td></tr>
+          <tr><td class="flag">Guiné-Bissau</td><td>Depende do fundo regional da UEMOA.</td><td>—</td><td>Decisão não é local</td><td><span class="pill red">Baixa</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Correção importante da pesquisa: Cabo Verde e Moçambique <b>já têm</b> fundo — são jogadas de modernização, não greenfield. E mesmo Angola, já cliente, paga em 3 meses: ainda há o que evoluir lá dentro.</p>
+
+    <h3 style="margin-top:34px">🌍 África Subsaariana — via rede, não direto</h3>
+    <div class="card" style="margin-top:14px;padding:8px 0">
+      <table class="ctable">
+        <thead><tr><th>País</th><th>Status do fundo</th><th>Prazo de pagamento</th><th>Tipo de jogada</th><th>Chance</th></tr></thead>
+        <tbody>
+          <tr><td class="flag">Nigéria (NDIC)</td><td>Maduro e sofisticado. <b>É o hub regional</b> — dá capacitação a Quênia, Tanzânia, Uganda.</td><td>Dentro do padrão</td><td>Canal de acesso, não cliente</td><td><span class="pill navy">Canal</span></td></tr>
+          <tr><td class="flag">Quênia (KDIC)</td><td>Fundo ativo, automação em curso, propondo encurtar prazo.</td><td>Até 6 meses</td><td>Modernização — gap alto</td><td><span class="pill green">Alta</span></td></tr>
+          <tr><td class="flag">Gana (GDPC)</td><td>Fundo ativo, lei revista em 2025. Recebe apoio do NDIC.</td><td>30 dias (inicia em 6)</td><td>Modernização</td><td><span class="pill amber">Média</span></td></tr>
+          <tr><td class="flag">Tanzânia (DIB)</td><td>Fundo ativo, processo de modernização documentado.</td><td>A confirmar</td><td>Modernização</td><td><span class="pill amber">Média</span></td></tr>
+          <tr><td class="flag">Ruanda (DGF) / Zâmbia</td><td>Fundos ativos, cobertura baixa, frameworks em atualização.</td><td>A confirmar</td><td>Modernização</td><td><span class="pill amber">Média</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:34px">🌎 América Latina — upgrade, com vantagem das filiais Digi</h3>
+    <div class="card" style="margin-top:14px;padding:8px 0">
+      <table class="ctable">
+        <thead><tr><th>País</th><th>Status do fundo</th><th>Prazo de pagamento</th><th>Tipo de jogada</th><th>Chance</th></tr></thead>
+        <tbody>
+          <tr><td class="flag">Rep. Dominicana</td><td>Sistema ligado ao banco central. <b>Digi tem escritório lá.</b></td><td>A confirmar</td><td>Modernização — presença local</td><td><span class="pill green">Alta (na LATAM)</span></td></tr>
+          <tr><td class="flag">Colômbia (Fogafín)</td><td>Maduro, membro IADI, risco-based premium.</td><td><b>Já em 7 dias úteis</b></td><td>Pouca urgência — evolução</td><td><span class="pill red">Baixa urgência</span></td></tr>
+          <tr><td class="flag">Peru / Equador (COSEDE)</td><td>Estruturados, com seguradora própria.</td><td>A confirmar</td><td>Evolução pontual</td><td><span class="pill amber">Média</span></td></tr>
+          <tr><td class="flag">Paraguai / Bolívia</td><td>Rodam junto ao banco central — menos maduros.</td><td>A confirmar</td><td>Modernização</td><td><span class="pill amber">Média</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ÁFRICA PRIMEIRO -->
+<section style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="wrap">
+    <div class="eyebrow">A recomendação (e por que contraria a intuição)</div>
+    <h2>Começar pela África. Depois LATAM.</h2>
+    <div class="grid2" style="margin-top:24px">
+      <div class="card" style="background:var(--lpurple);border-color:#E1E3F8">
+        <h3>O argumento em uma frase</h3>
+        <p style="font-size:16px;color:var(--navy);font-weight:600">A LATAM mais relevante já paga no prazo (Colômbia: 7 dias). A África inteira está de 30 dias a 6 meses atrás. A dor aguda — e a venda mais fácil — está onde o gap é grande.</p>
+        <p class="muted">A preferência natural é LATAM, por proximidade. Mas maturidade alta significa menos urgência de compra. Na África, o problema ainda dói — e é lá que o case do FGC tem o maior poder de convencimento.</p>
+      </div>
+      <div class="chartbox">
+        <h3>% de jurisdições que cumprem o padrão de 7 dias</h3>
+        <div class="cap">No mundo — e o espaço que sobra para modernizar</div>
+        <div class="chwrap"><canvas id="gapChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="steps" style="margin-top:30px;grid-template-columns:1fr">
+      <div class="wave w1">
+        <span class="tag">Onda 1 · começar já</span>
+        <h3>África Lusófona — Cabo Verde, Moçambique, São Tomé</h3>
+        <p class="muted">Idioma português, Angola abre a porta e o case do FGC entra quase sem adaptação cultural. É onde a chance de fechar o <b>segundo cliente</b> é maior. Cabo Verde e Moçambique = modernização; São Tomé = greenfield.</p>
+      </div>
+      <div class="wave w2">
+        <span class="tag">Onda 2 · expansão pela rede</span>
+        <h3>África Subsaariana — Quênia, Gana, Tanzânia, Ruanda, Zâmbia</h3>
+        <p class="muted">Entrando pela conexão Angola ↔ NDIC ↔ IADI. Mercado maior, inglês, gap alto de prazo. Quênia (6 meses de prazo) é o alvo de maior dor.</p>
+      </div>
+      <div class="wave w3">
+        <span class="tag">Onda 3 · jogar a carta das filiais</span>
+        <h3>LATAM — Rep. Dominicana primeiro, depois Paraguai/Bolívia/Equador</h3>
+        <p class="muted">Jogo de upgrade, via presença local (escritórios) + ASBA. República Dominicana primeiro porque a Digi já está lá.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORA DO ESCOPO: EUROPA / EUA / PORTUGAL -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Por que NÃO agora</div>
+    <h2>Europa e EUA estão fora do escopo — e sim, isso inclui Portugal</h2>
+    <p class="lead">A pergunta vai surgir: "se a vantagem é o idioma, por que não Portugal?". A resposta é simples — o idioma só abre porta onde também existe dor. E nesses mercados a dor que a Digisystem resolve já foi resolvida.</p>
+
+    <div class="grid3" style="margin-top:26px">
+      <div class="card">
+        <span class="pill red">Maduro</span>
+        <h3 style="margin-top:12px">União Europeia</h3>
+        <p class="muted">A Diretiva 2014/49/UE harmonizou tudo: cobertura de <b>€100 mil</b>, fundos pré-financiados (0,8% dos depósitos) e — desde <b>jan/2024</b> — pagamento em <b>7 dias úteis</b>. Já estão no padrão. Some compra pública europeia (longa, burocrática, com preferência por fornecedor local).</p>
+      </div>
+      <div class="card">
+        <span class="pill red">Maduro</span>
+        <h3 style="margin-top:12px">Estados Unidos (FDIC)</h3>
+        <p class="muted">A seguradora de depósito mais avançada do mundo, com sistemas próprios e pagamento praticamente imediato. Nenhuma abertura para um fornecedor externo de plataforma.</p>
+      </div>
+      <div class="card" style="border:2px solid var(--accent);background:#FFF6F9">
+        <span class="pill red">A pergunta do português</span>
+        <h3 style="margin-top:12px">🇵🇹 Portugal</h3>
+        <p class="muted">Fala português — mas é União Europeia. Já paga no padrão de <b>7 dias</b>, fundo maduro e caminhando para o seguro único europeu (EDIS). <b style="color:var(--navy)">Tem o idioma, não tem o problema.</b></p>
+      </div>
+    </div>
+
+    <div class="card soft" style="margin-top:22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+      <div style="flex:1;min-width:260px">
+        <h3>A regra que separa onde entrar</h3>
+        <p class="muted" style="margin-top:6px">Idioma e relacionamento aceleram a venda, mas não a criam. O que cria a venda é o <b>gap de prazo</b> — a distância entre o que o fundo faz hoje e os 7 dias que o IADI exige. Portugal e a Colômbia já chegaram lá; a África Lusófona, não. Por isso a fila começa na África.</p>
+      </div>
+      <div style="text-align:center;padding:8px 22px;border-left:1px solid var(--border)">
+        <div style="font-size:13px;color:var(--muted);font-weight:600">Portugal / UE</div>
+        <div style="font-size:30px;font-weight:900;color:var(--green);letter-spacing:-1px">7 dias ✓</div>
+        <div style="font-size:13px;color:var(--muted);font-weight:600;margin-top:8px">Angola / Quênia</div>
+        <div style="font-size:30px;font-weight:900;color:var(--accent);letter-spacing:-1px">3–6 meses</div>
+      </div>
+    </div>
+    <p class="note">Fontes: Diretiva 2014/49/UE (DGSD) e Comissão Europeia; Fundo de Garantia de Depósitos de Portugal (fgd.pt) / Banco de Portugal; FDIC (EUA).</p>
+  </div>
+</section>
+
+<!-- COMO ACHAR O COMPRADOR -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Como achamos essas pessoas</div>
+    <h2>O nicho parece perdido — mas todos se reúnem no mesmo lugar</h2>
+    <p class="lead">A boa notícia: o comprador não está espalhado. Ele está organizado dentro do IADI. Não é prospecção fria — é entrar numa associação onde Angola já nos credencia.</p>
+    <div class="buyer" style="margin-top:24px">
+      <div class="b"><div class="ic">Comitês Regionais do IADI</div><p class="muted">O <b>ARC (África)</b> e o <b>LARC (América Latina)</b> juntam os membros da região em conferências e AGMs anuais. É literalmente a lista de clientes + o evento onde eles estão. <b>Angola já está dentro do ARC.</b></p></div>
+      <div class="b"><div class="ic">NDIC — Nigéria (hub africano)</div><p class="muted">Hospeda workshops regionais e dá capacitação a meia África. Quem se conecta a eles alcança Quênia, Gana, Tanzânia, Uganda.</p></div>
+      <div class="b"><div class="ic">ASBA (Américas)</div><p class="muted">Association of Supervisors of Banks of the Americas — parceira do IADI. Porta de entrada para os fundos da LATAM.</p></div>
+      <div class="b"><div class="ic">FMI / Banco Mundial — FSAP</div><p class="muted">São quem <b>financia</b> as reformas que criam e modernizam esses fundos. Achar onde tem FSAP rodando = achar onde vai ter orçamento e pressão para modernizar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABORDAGEM -->
+<section style="background:#fff;border-top:1px solid var(--border)">
+  <div class="wrap">
+    <div class="eyebrow">Qual a abordagem</div>
+    <h2>Entrada consultiva, entrega de produto, receita recorrente</h2>
+    <p class="lead">O mesmo modelo que já funcionou em Angola — baixa barreira para o "sim" inicial, alta conversão para o projeto grande.</p>
+    <div class="steps">
+      <div class="step s1"><div class="n">1</div><h3>Assessment</h3><p class="muted">Diagnóstico institucional e tecnológico, mapeamento de processos (BPMN) e gaps, roadmap. Baixa barreira de entrada — foi R$ 64k em Angola.</p></div>
+      <div class="step s2"><div class="n">2</div><h3>Plataforma DigiTrust</h3><p class="muted">Implantação do núcleo (recepção, contribuições, SCV, motor de reembolso, contábil, analytics) com configuração local. Alto valor, projeto de grande porte.</p></div>
+      <div class="step s3"><div class="n">3</div><h3>Sustentação & Evolução</h3><p class="muted">Suporte contínuo, evolução regulatória e novas funcionalidades. <b>Receita recorrente e relacionamento de longo prazo.</b></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRÓXIMOS PASSOS -->
+<section>
+  <div class="wrap">
+    <div class="callout">
+      <div class="eyebrow" style="color:#9C8CFF">Próximos passos sugeridos</div>
+      <h3 style="margin-top:6px">De estudo para movimento</h3>
+      <div class="grid2" style="margin-top:16px;gap:16px">
+        <ul class="clean" style="color:#fff">
+          <li style="color:#E7E8FB"><b style="color:#fff">Validar a Onda 1</b> com a diretoria e transformar Angola em referência ativa (depoimento, números, visita).</li>
+          <li style="color:#E7E8FB"><b style="color:#fff">Mapear o calendário do ARC/IADI</b> e definir presença na próxima conferência regional africana.</li>
+        </ul>
+        <ul class="clean" style="color:#fff">
+          <li style="color:#E7E8FB"><b style="color:#fff">Aprofundar 3 países</b> (Cabo Verde, Moçambique, Quênia): contato nominal do fundo, status do sistema e funding/FSAP.</li>
+          <li style="color:#E7E8FB"><b style="color:#fff">Empacotar o DigiTrust</b> como produto: núcleo vs. configuração local, e materializar o pitch comercial.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h4>DigiTrust — Estudo de Mercado e Plano de Entrada · Digisystem · Pré-Vendas Corporativo</h4>
+    <p style="color:#9396cf">Documento interno · Junho 2026 · Base de prova: projetos FGC, FGCOOP e FGD Angola.</p>
+    <div style="margin-top:18px">
+      <h4 style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#9C8CFF">Fontes da pesquisa de mercado</h4>
+      <p class="src">
+        IADI — International Association of Deposit Insurers (membros, jurisdições, Core Principle 15, prioridades 2025): iadi.org · bis.org/fsi<br/>
+        IADI — Deposit Insurance in 2025: Global Trends and Key Issues (jul/2025)<br/>
+        FGD Angola (fgd.ao) · KDIC Quênia (kdic.go.ke) · GDPC Gana (gdpc.gov.gh) · Fogafín Colômbia (fogafin.gov.co) · Banco de Cabo Verde (bcv.cv) · Banco de Moçambique (bancomoc.mz)<br/>
+        NDIC Nigéria (ndic.gov.ng) — cooperação regional africana · World Bank / IMF — Financial Sector Assessment Program (FSAP)<br/>
+        Métricas do case FGC/SPG: material técnico interno Digisystem (Assessment FGD).
+      </p>
+      <p class="note" style="color:#7e81bf">Campos marcados "a confirmar" exigem validação direta com o fundo antes de uso externo. Números de mercado refletem a pesquisa de jun/2026 e podem mudar.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const NAVY='#1B1F5E', PURPLE='#4C3BC4', VIOLET='#6C5CE7', ACCENT='#F0336B', GREEN='#00B894', AMBER='#F6A609', MUTED='#6A6F8A', BORDER='#E4E6F2';
+Chart.defaults.font.family="'Inter',sans-serif";
+Chart.defaults.color=MUTED;
+
+/* Threshold line plugin for payout chart */
+const thresholdLine={
+  id:'thresholdLine',
+  afterDraw(chart){
+    if(chart.config.options.plugins.threshold===undefined) return;
+    const v=chart.config.options.plugins.threshold.value;
+    const y=chart.scales.y.getPixelForValue(v);
+    const {left,right}=chart.chartArea;
+    const ctx=chart.ctx;
+    ctx.save();
+    ctx.beginPath();ctx.setLineDash([6,5]);ctx.lineWidth=2;ctx.strokeStyle=GREEN;
+    ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle=GREEN;ctx.font='700 12px Inter';ctx.textAlign='right';
+    ctx.fillText('Padrão IADI · 7 dias úteis',right-6,y-8);
+    ctx.restore();
+  }
+};
+
+/* 1. PAYOUT */
+new Chart(document.getElementById('payoutChart'),{
+  type:'bar',
+  data:{
+    labels:['Colômbia\n(Fogafín)','Brasil FGC\n(com SPG Digi)','Gana\n(GDPC)','Angola\n(FGD)','Quênia\n(KDIC)'],
+    datasets:[{
+      label:'Prazo de pagamento (dias)',
+      data:[7,14,30,90,180],
+      backgroundColor:[GREEN,PURPLE,AMBER,ACCENT,ACCENT],
+      borderRadius:8, barPercentage:.62
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{display:false},
+      threshold:{value:7},
+      tooltip:{callbacks:{label:c=>{
+        const d=c.raw; const t = d>=30? (d/30).toFixed(0)+' meses ('+d+' dias)' : d+' dias';
+        return 'Prazo: '+t;
+      }}}
+    },
+    scales:{
+      y:{type:'logarithmic',title:{display:true,text:'Dias (escala log)'},
+         grid:{color:BORDER},
+         ticks:{callback:v=>([7,14,30,90,180].includes(v)? v : null)}},
+      x:{grid:{display:false},ticks:{font:{weight:'600'},color:NAVY,
+         callback:function(val){return this.getLabelForValue(val).split('\n');}}}
+    }
+  },
+  plugins:[thresholdLine]
+});
+
+/* 2. MATRIX bubble */
+const matrixLabels={
+  id:'matrixLabels',
+  afterDatasetsDraw(chart){
+    const ctx=chart.ctx;
+    chart.data.datasets.forEach((ds,di)=>{
+      const meta=chart.getDatasetMeta(di);
+      meta.data.forEach((pt,i)=>{
+        const label=ds.data[i].label;
+        ctx.save();
+        ctx.font='700 11px Inter';ctx.fillStyle=NAVY;ctx.textAlign='center';
+        ctx.fillText(label,pt.x,pt.y-pt.options.radius-6);
+        ctx.restore();
+      });
+    });
+  }
+};
+function bub(label,x,y,r,color){return {label,x,y,r,backgroundColor:color+'CC',borderColor:color,borderWidth:2};}
+new Chart(document.getElementById('matrixChart'),{
+  type:'bubble',
+  data:{datasets:[
+    {label:'África Lusófona',data:[
+      bub('Cabo Verde',8.4,7.2,14,PURPLE),
+      bub('Moçambique',7.8,8.4,20,PURPLE),
+      bub('São Tomé',6.6,5.6,9,PURPLE),
+      bub('Angola (cliente)',9.2,6.0,16,GREEN)
+    ]},
+    {label:'África Subsaariana',data:[
+      bub('Quênia',5.6,8.6,20,ACCENT),
+      bub('Gana',5.2,6.6,16,ACCENT),
+      bub('Nigéria (canal)',4.2,3.4,24,AMBER)
+    ]},
+    {label:'América Latina',data:[
+      bub('Rep. Dominicana',7.0,5.4,15,VIOLET),
+      bub('Paraguai/Bolívia',5.0,5.2,14,VIOLET),
+      bub('Colômbia',5.4,2.6,20,'#9aa0c8')
+    ]}
+  ]},
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    layout:{padding:{top:20}},
+    plugins:{
+      legend:{position:'bottom',labels:{usePointStyle:true,pointStyle:'circle',padding:18,font:{weight:'600'}}},
+      tooltip:{callbacks:{label:c=>c.raw.label+' — facilidade '+c.raw.x+'/10, oportunidade '+c.raw.y+'/10'}}
+    },
+    scales:{
+      x:{min:0,max:10,title:{display:true,text:'◀ Mais difícil entrar      Facilidade de entrada      Mais fácil entrar ▶',font:{weight:'700'},color:NAVY},grid:{color:BORDER}},
+      y:{min:0,max:10,title:{display:true,text:'◀ Gap menor      Tamanho da oportunidade / gap      Gap maior ▶',font:{weight:'700'},color:NAVY},grid:{color:BORDER}}
+    }
+  },
+  plugins:[matrixLabels]
+});
+
+/* 3. GAP doughnut */
+new Chart(document.getElementById('gapChart'),{
+  type:'doughnut',
+  data:{labels:['Cumprem os 7 dias','Fora do padrão (oportunidade)'],
+    datasets:[{data:[65,35],backgroundColor:[GREEN,ACCENT],borderWidth:0,hoverOffset:6}]},
+  options:{
+    responsive:true,maintainAspectRatio:false,cutout:'66%',
+    plugins:{legend:{position:'bottom',labels:{usePointStyle:true,pointStyle:'circle',padding:16,font:{weight:'600'}}},
+      tooltip:{callbacks:{label:c=>c.label+': '+c.raw+'%'}}}
+  }
+});
+</script>
+</body>
+</html>
